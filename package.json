@@ -1,6 +1,6 @@
 {
   "name": "cadmus-febo-app",
-  "version": "6.1.1",
+  "version": "6.2.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -9,7 +9,7 @@
     "test": "ng test"
   },
   "private": true,
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.25.1",
   "dependencies": {
     "@angular/animations": "^22.3.0",
     "@angular/cdk": "^22.3.0",
@@ -23,6 +23,7 @@
     "@angular/router": "^22.3.0",
     "@auth0/angular-jwt": "^5.2.0",
     "@jean-merelis/ngx-monaco-editor": "^21.0.0",
+    "@maplibre/ngx-maplibre-gl": "^22.3.1",
     "@myrmidon/auth-jwt-admin": "^10.1.0",
     "@myrmidon/auth-jwt-login": "^10.1.0",
     "@myrmidon/cadmus-api": "^20.1.0",
@@ -55,8 +56,8 @@
     "@myrmidon/cadmus-profile-core": "^20.0.1",
     "@myrmidon/cadmus-profile-editor": "^20.1.0",
     "@myrmidon/cadmus-profile-import": "^20.0.1",
-    "@myrmidon/cadmus-refs-asserted-chronotope": "^12.0.4",
-    "@myrmidon/cadmus-refs-asserted-ids": "^11.1.0",
+    "@myrmidon/cadmus-refs-asserted-chronotope": "^12.1.0",
+    "@myrmidon/cadmus-refs-asserted-ids": "^11.1.1",
     "@myrmidon/cadmus-refs-assertion": "^11.0.7",
     "@myrmidon/cadmus-refs-dbpedia-lookup": "^12.0.4",
     "@myrmidon/cadmus-refs-decorated-counts": "^10.0.4",
@@ -65,7 +66,8 @@
     "@myrmidon/cadmus-refs-external-ids": "^11.0.4",
     "@myrmidon/cadmus-refs-geonames-lookup": "^11.0.4",
     "@myrmidon/cadmus-refs-historical-date": "^10.0.5",
-    "@myrmidon/cadmus-refs-lookup": "^11.0.11",
+    "@myrmidon/cadmus-refs-lookup": "^11.1.0",
+    "@myrmidon/cadmus-refs-pleiades-lookup": "^0.2.0",
     "@myrmidon/cadmus-refs-proper-name": "^11.0.5",
     "@myrmidon/cadmus-refs-viaf-lookup": "^11.0.4",
     "@myrmidon/cadmus-refs-whg-lookup": "^11.0.4",
@@ -92,7 +94,8 @@
     "@myrmidon/timeline-view": "^0.0.2",
     "echarts": "^6.1.0",
     "jsondiffpatch": "^0.7.7",
-    "marked": "^18.3.0",
+    "maplibre-gl": "^6.20.0",
+    "marked": "^18.4.0",
     "monaco-editor": "^0.47.0",
     "ngx-echarts": "^22.0.0",
     "ngx-markdown": "^22.1.1",
@@ -114,9 +117,9 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.3.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
-    "@rollup/rollup-win32-arm64-msvc": "^4.68.8"
+    "@rollup/rollup-win32-arm64-msvc": "^4.69.2"
   }
 }

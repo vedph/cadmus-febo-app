@@ -28,6 +28,14 @@ import { ThemeToggleComponent } from '@myrmidon/ngx-mat-tools';
 import { ViafRefLookupService } from '@myrmidon/cadmus-refs-viaf-lookup';
 import { DbpediaRefLookupService } from '@myrmidon/cadmus-refs-dbpedia-lookup';
 import { GeoNamesRefLookupService } from '@myrmidon/cadmus-refs-geonames-lookup';
+import {
+  PLEIADES_LOOKUP_OPTIONS_DIALOG_CONFIG,
+  PLEIADES_QUERY_DIALOG_CONFIG,
+  PleiadesLookupOptionsComponent,
+  PleiadesQueryDialogComponent,
+  PleiadesRefLookupService,
+  PleiadesSearchResult,
+} from '@myrmidon/cadmus-refs-pleiades-lookup';
 
 // cadmus
 import { Thesaurus, ThesaurusEntry } from '@myrmidon/cadmus-core';
@@ -114,6 +122,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // configure external lookup for asserted composite IDs
     storage.store(LOOKUP_CONFIGS_KEY, [
+      // VIAF
       {
         name: 'VIAF',
         iconUrl: '/img/viaf128.png',
@@ -123,6 +132,7 @@ export class AppComponent implements OnInit, OnDestroy {
         itemIdGetter: (item: any) => item?.viafid,
         itemLabelGetter: (item: any) => item?.term,
       },
+      // DBPedia
       {
         name: 'DBpedia',
         iconUrl: '/img/dbpedia128.png',
@@ -132,6 +142,23 @@ export class AppComponent implements OnInit, OnDestroy {
         itemIdGetter: (item: any) => item?.uri,
         itemLabelGetter: (item: any) => item?.label,
       },
+      // Pleiades
+      {
+        name: 'Pleiades',
+        iconUrl: '/img/pleiades128.png',
+        description: 'Pleiades gazetteer of ancient places',
+        label: 'ID',
+        service: inject(PleiadesRefLookupService),
+        itemIdGetter: (item: PleiadesSearchResult) => item?.id,
+        itemLabelGetter: (item: PleiadesSearchResult) => item?.name,
+        // the settings button opens the lookup filters (no place is picked)
+        optDialog: PleiadesLookupOptionsComponent,
+        optDialogConfig: PLEIADES_LOOKUP_OPTIONS_DIALOG_CONFIG,
+        // the More button opens the full Pleiades search to pick a place
+        moreDialog: PleiadesQueryDialogComponent,
+        moreDialogConfig: PLEIADES_QUERY_DIALOG_CONFIG,
+      },
+      // Geonames
       {
         name: 'geonames',
         iconUrl: '/img/geonames128.png',
@@ -141,6 +168,7 @@ export class AppComponent implements OnInit, OnDestroy {
         itemIdGetter: (item: any) => item?.geonameId,
         itemLabelGetter: (item: any) => item?.name,
       },
+      // WHG
       {
         name: 'whg',
         iconUrl: '/img/whg128.png',

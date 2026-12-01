@@ -25,20 +25,43 @@ services:
     networks:
       - cadmus-febo-network
 
+  # PostGIS
+  cadmus-febo-pgis:
+    image: postgis/postgis
+    container_name: cadmus-febo-pgis
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=postgres
+    ports:
+      - 127.0.0.1:5433:5432
+    # required by the API's depends_on condition service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - pgis-vol:/var/lib/postgresql
+    networks:
+      - cadmus-febo-network
+
   # Cadmus febo API
   cadmus-febo-api:
-    image: vedph2020/cadmus-febo-api:5.0.1
+    image: vedph2020/cadmus-febo-api:5.1.0
     container_name: cadmus-febo-api
     ports:
       - 5105:8080
     depends_on:
       - cadmus-febo-mongo
       - cadmus-febo-pgsql
+      - cadmus-febo-pgis
     environment:
       - ASPNETCORE_URLS=http://+:8080
       - CONNECTIONSTRINGS__DEFAULT=mongodb://cadmus-febo-mongo:27017/{0}
       - CONNECTIONSTRINGS__AUTH=Server=cadmus-febo-pgsql;port=5432;Database={0};User Id=postgres;Password=postgres;Include Error Detail=True
       - CONNECTIONSTRINGS__INDEX=Server=cadmus-febo-pgsql;port=5432;Database={0};User Id=postgres;Password=postgres;Include Error Detail=True
+      - CONNECTIONSTRINGS__PLEIADES=Server=cadmus-febo-pgis;port=5433;Database=pleiades;User Id=postgres;Password=postgres;Include Error Detail=True
       - SERILOG__CONNECTIONSTRING=mongodb://cadmus-febo-mongo:27017/{0}-log
       - STOCKUSERS__0__PASSWORD=P4ss-W0rd!
       - SEED__DELAY=20
@@ -47,10 +70,13 @@ services:
       - MESSAGING__SUPPORTEMAIL=support@cadmus.com
     networks:
       - cadmus-febo-network
+    volumes:
+      # copy bin dumps into ./pleiades-data
+      - ./pleiades-data:/var/pleiades:ro
 
   # Cadmus febo app
   cadmus-febo-app:
-    image: vedph2020/cadmus-febo-app:6.1.1
+    image: vedph2020/cadmus-febo-app:6.2.0
     container_name: cadmus-febo-app
     ports:
       - 4200:80
@@ -62,3 +88,6 @@ services:
 networks:
   cadmus-febo-network:
     driver: bridge
+
+volumes:
+  pgis-vol:

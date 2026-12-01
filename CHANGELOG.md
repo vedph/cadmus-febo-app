@@ -1,5 +1,11 @@
 # History
 
+## 6.2.0
+
+- 2026-12-01:
+  - 🆕 added Pleiades.
+  - updated packages.
+
 ## 6.1.1
 
 - 2026-11-24: updated packages.

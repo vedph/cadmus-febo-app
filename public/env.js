@@ -4,12 +4,14 @@
 
   // environment-dependent settings
   window.__env.apiUrl = "http://localhost:5105/api/";
-  window.__env.version = "6.1.1";
+  window.__env.version = "6.2.1";
 
   // enable thesaurus import in thesaurus list for admins
   window.__env.thesImportEnabled = true;
   // history
   window.__env.historyEnabled = true;
+  // Pleiades
+  window.__env.pleiadesUrl = "http://localhost:5105/api/";
 
   // help
   window.__env.helpUrlTemplate = [
